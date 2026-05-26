@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Mock Exam — 🏙️ Smart City</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07090f;--surface:#0d1117;--surface2:#161b22;
+  --border:#21262d;--border2:#30363d;
+  --text:#e6edf3;--muted:#484f58;--muted2:#768390;
+  --accent:#22d3ee;--accent2:#818cf8;--yellow:#e3b341;
+  --red:#f85149;--code:#79c0ff;--green:#3fb950;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;}
+
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(34,211,238,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.018) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0;}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:100;background:rgba(7,9,15,.94);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.hdr-title{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:-.5px;}
+.hdr-title span{color:var(--accent);}
+.hdr-meta{font-size:10px;color:var(--muted2);letter-spacing:1px;display:flex;gap:20px;align-items:center;}
+.hdr-meta .pill{background:var(--surface2);border:1px solid var(--border2);padding:4px 12px;border-radius:100px;}
+.timer-wrap{font-size:13px;font-weight:500;color:var(--yellow);letter-spacing:1px;}
+#timer{font-size:16px;}
+.timer-wrap.urgent{color:var(--red);}
+
+/* ── MAIN ── */
+main{max-width:860px;margin:0 auto;padding:36px 24px 140px;position:relative;z-index:1;}
+
+/* ── SECTION HEADER ── */
+.section-hdr{display:flex;align-items:center;gap:14px;margin:40px 0 20px;}
+.section-hdr::before,.section-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-hdr span{font-size:10px;letter-spacing:3px;color:var(--accent);white-space:nowrap;
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:4px 14px;border-radius:4px;}
+
+.section-intro{font-size:.8rem;font-weight:300;color:var(--muted2);line-height:1.7;margin-bottom:24px;
+  padding:12px 16px;border-left:3px solid var(--accent);background:rgba(34,211,238,.04);border-radius:0 6px 6px 0;}
+
+/* ── MCQ CARD ── */
+.mcq-card{border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-bottom:14px;overflow:hidden;transition:border-color .2s;}
+.mcq-card.revealed-correct{border-color:rgba(63,185,80,.4);}
+.mcq-card.revealed-wrong{border-color:rgba(248,81,73,.4);}
+.mcq-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--border);}
+.mcq-num{font-size:10px;letter-spacing:1px;color:var(--accent);background:rgba(34,211,238,.1);
+  border:1px solid rgba(34,211,238,.2);padding:3px 9px;border-radius:4px;flex-shrink:0;margin-top:1px;}
+.mcq-q{font-size:.84rem;font-weight:300;line-height:1.75;color:var(--text);}
+.mcq-q code{font-family:'DM Mono',monospace;font-size:.81rem;color:var(--code);
+  background:rgba(121,192,255,.1);padding:1px 6px;border-radius:3px;}
+.mcq-opts{padding:12px 18px;display:flex;flex-direction:column;gap:7px;}
+.opt{width:100%;text-align:left;padding:9px 13px;border-radius:7px;
+  border:1px solid var(--border2);background:var(--surface2);
+  color:var(--muted2);font-family:'DM Mono',monospace;font-size:.79rem;font-weight:300;
+  cursor:pointer;transition:all .15s;line-height:1.5;}
+.opt:hover{border-color:var(--accent);color:var(--text);}
+.opt.selected{border-color:var(--accent2);color:var(--accent2);background:rgba(88,166,255,.08);}
+.opt.reveal-correct{border-color:var(--green)!important;color:var(--green)!important;background:rgba(63,185,80,.08)!important;}
+.opt.reveal-wrong{border-color:var(--red)!important;color:var(--red)!important;background:rgba(248,81,73,.08)!important;}
+.mcq-mark{font-size:10px;color:var(--muted);padding:0 18px 12px;font-weight:300;}
+
+/* ── PRACTICAL CARD ── */
+.prac-card{border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-bottom:20px;overflow:hidden;}
+.prac-head{padding:16px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;}
+.prac-num{font-size:10px;letter-spacing:1px;color:var(--accent2);background:rgba(88,166,255,.1);
+  border:1px solid rgba(88,166,255,.2);padding:3px 9px;border-radius:4px;flex-shrink:0;}
+.prac-info{flex:1;}
+.prac-title{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1rem;
+  letter-spacing:-.3px;color:var(--text);margin-bottom:4px;}
+.prac-marks{font-size:10px;color:var(--yellow);letter-spacing:1px;}
+.prac-body{padding:16px 18px;}
+.prac-task{font-size:.83rem;font-weight:300;color:var(--muted2);line-height:1.75;margin-bottom:14px;}
+.prac-task strong{color:var(--text);font-weight:500;}
+.prac-task code{color:var(--code);background:rgba(121,192,255,.1);padding:1px 5px;border-radius:3px;}
+
+/* given code block */
+.given-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px;}
+.given-top{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 14px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);}
+.given-label{font-size:9px;letter-spacing:2px;color:var(--muted2);}
+pre.given{padding:14px 16px;font-family:'DM Mono',monospace;font-size:.78rem;line-height:1.85;
+  color:var(--text);overflow-x:auto;background:rgba(0,0,0,.3);}
+.kw{color:#ff7b72;}.fn{color:#d2a8ff;}.str{color:#a5d6ff;}.num{color:#f0883e;}.cm{color:#6e7681;font-style:italic;}
+
+/* student answer area */
+.ans-label{font-size:10px;letter-spacing:2px;color:var(--accent2);margin-bottom:8px;}
+.student-ta{width:100%;background:#0d1117;border:1px solid var(--border2);border-radius:8px;
+  padding:14px 16px;font-family:'DM Mono',monospace;font-size:.78rem;color:#c9d1d9;
+  line-height:1.85;resize:vertical;min-height:110px;outline:none;caret-color:var(--accent);
+  transition:border-color .2s;}
+.student-ta:focus{border-color:var(--accent2);}
+
+/* side-by-side reveal */
+.side-by-side{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.side-by-side.show{display:grid;}
+.sbs-pane{border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.sbs-head{padding:7px 14px;border-bottom:1px solid var(--border);
+  font-size:9px;letter-spacing:2px;}
+.sbs-head.student{background:rgba(88,166,255,.08);color:var(--accent2);}
+.sbs-head.model  {background:rgba(63,185,80,.08);color:var(--green);}
+.sbs-code{padding:14px 16px;font-family:'DM Mono',monospace;font-size:.76rem;
+  line-height:1.85;white-space:pre-wrap;color:var(--text);background:rgba(0,0,0,.25);min-height:80px;}
+
+/* ── BOTTOM BAR ── */
+#bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(7,9,15,.95);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);padding:16px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.bar-score{font-size:.8rem;color:var(--muted2);}
+.bar-score span{color:var(--accent);font-weight:500;}
+.bar-btns{display:flex;gap:10px;}
+.btn-submit{font-family:'DM Mono',monospace;font-size:.82rem;font-weight:500;
+  padding:10px 28px;border-radius:8px;cursor:pointer;
+  background:var(--accent);color:#000;border:none;transition:all .2s;}
+.btn-submit:hover{filter:brightness(1.1);}
+.btn-submit:disabled{opacity:.35;cursor:default;filter:none;}
+.btn-reveal{font-family:'DM Mono',monospace;font-size:.82rem;font-weight:500;
+  padding:10px 28px;border-radius:8px;cursor:pointer;
+  background:transparent;color:var(--accent2);
+  border:1px solid var(--accent2);transition:all .2s;display:none;}
+.btn-reveal:hover{background:rgba(88,166,255,.1);}
+.btn-reveal.show{display:block;}
+
+/* ── RESULT PANEL ── */
+#result-panel{display:none;background:var(--surface);border:1px solid var(--border2);
+  border-radius:12px;padding:24px 28px;margin:32px 0;text-align:center;}
+#result-panel.show{display:block;}
+.res-big{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;
+  font-size:3.5rem;letter-spacing:-3px;line-height:1;margin-bottom:8px;}
+.res-sub{font-size:.82rem;font-weight:300;color:var(--muted2);line-height:1.6;}
+.res-sub strong{color:var(--text);}
+.grade-row{display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap;}
+.grade-pill{padding:8px 20px;border-radius:100px;font-size:.78rem;font-weight:500;
+  border:1px solid;}
+.grade-A{color:var(--green);border-color:var(--green);background:rgba(63,185,80,.08);}
+.grade-B{color:#58a6ff;border-color:#58a6ff;background:rgba(88,166,255,.08);}
+.grade-C{color:var(--yellow);border-color:var(--yellow);background:rgba(227,179,65,.08);}
+.grade-D{color:var(--red);border-color:var(--red);background:rgba(248,81,73,.08);}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="hdr-title">🐍 Python Mock Exam <span>— 🏙️ Smart City</span></div>
+  <div class="hdr-meta">
+    <span class="pill">Chs 1 – 6</span>
+    <span class="pill">15 MCQ + 5 Practical</span>
+    <span class="pill">100 marks</span>
+  </div>
+  <div class="timer-wrap" id="timer-wrap">⏱ <span id="timer">45:00</span></div>
+</header>
+
+<main>
+
+<!-- ── RESULT PANEL ── -->
+<div id="result-panel">
+  <div class="res-big" id="res-big"></div>
+  <div class="res-sub" id="res-sub"></div>
+  <div class="grade-row" id="grade-row"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION A — MULTIPLE CHOICE (50 marks)
+══════════════════════════════════════ -->
+<div class="section-hdr"><span>SECTION A — Multiple Choice &nbsp;·&nbsp; 50 marks</span></div>
+<p class="section-intro">Choose ONE correct answer for each question. Each question is worth <strong>3–4 marks</strong>. Read carefully — some questions include code snippets.</p>
+
+<!-- Q1 -->
+<div class="mcq-card" id="mcq-0">
+  <div class="mcq-head"><span class="mcq-num">Q1</span>
+    <span class="mcq-q">A smart city sensor records a temperature of <code>21.5</code>. What data type is this value?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(0,0)">A. int</button>
+    <button class="opt" onclick="selectOpt(0,1)">B. bool</button>
+    <button class="opt" onclick="selectOpt(0,2)">C. float</button>
+    <button class="opt" onclick="selectOpt(0,3)">D. str</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q2 -->
+<div class="mcq-card" id="mcq-1">
+  <div class="mcq-head"><span class="mcq-num">Q2</span>
+    <span class="mcq-q">What is the output of:<br><code>buses = 10</code><br><code>buses += 4</code><br><code>print(buses)</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(1,0)">A. 10</button>
+    <button class="opt" onclick="selectOpt(1,1)">B. 4</button>
+    <button class="opt" onclick="selectOpt(1,2)">C. 104</button>
+    <button class="opt" onclick="selectOpt(1,3)">D. 14</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q3 -->
+<div class="mcq-card" id="mcq-2">
+  <div class="mcq-head"><span class="mcq-num">Q3</span>
+    <span class="mcq-q">Which line correctly stores the name of a city district as a variable?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(2,0)">A. <code>str district = "Sector 3"</code></button>
+    <button class="opt" onclick="selectOpt(2,1)">B. <code>district == "Sector 3"</code></button>
+    <button class="opt" onclick="selectOpt(2,2)">C. <code>district = "Sector 3"</code></button>
+    <button class="opt" onclick="selectOpt(2,3)">D. <code>district : "Sector 3"</code></button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q4 -->
+<div class="mcq-card" id="mcq-3">
+  <div class="mcq-head"><span class="mcq-num">Q3</span>
+    <span class="mcq-q">A product name is read from a database with extra spaces. What does the following expression return?<br>
+<code>"    Milk ".strip()</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(11,0)">A.     mILK   </button>
+    <button class="opt" onclick="selectOpt(11,1)">B. Milk</button>
+    <button class="opt" onclick="selectOpt(11,2)">C. milk</button>
+    <button class="opt" onclick="selectOpt(11,3)">D. MILK</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q5 -->
+<div class="mcq-card" id="mcq-4">
+  <div class="mcq-head"><span class="mcq-num">Q5</span>
+    <span class="mcq-q">An air quality sensor reads <code>aqi = 110</code>. What is the output of:<br><code>if aqi &lt; 50:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Good")</code><br><code>elif aqi &lt; 100:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Moderate")</code><br><code>else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Unhealthy")</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(4,0)">A. Good</button>
+    <button class="opt" onclick="selectOpt(4,1)">B. Moderate</button>
+    <button class="opt" onclick="selectOpt(4,2)">C. Unhealthy</button>
+    <button class="opt" onclick="selectOpt(4,3)">D. Good Moderate</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q6 -->
+<div class="mcq-card" id="mcq-5">
+  <div class="mcq-head"><span class="mcq-num">Q6</span>
+    <span class="mcq-q">A smart gate opens only if <code>is_resident = True</code> AND <code>has_badge = True</code>. Both are True. What does <code>is_resident and has_badge</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(5,0)">A. False</button>
+    <button class="opt" onclick="selectOpt(5,1)">B. None</button>
+    <button class="opt" onclick="selectOpt(5,2)">C. Error</button>
+    <button class="opt" onclick="selectOpt(5,3)">D. True</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q7 -->
+<div class="mcq-card" id="mcq-6">
+  <div class="mcq-head"><span class="mcq-num">Q7</span>
+    <span class="mcq-q">A smart city stores district names in a list:<br><code>districts = ["Alpha", "Beta", "Delta", "Gamma"]</code><br>What does <code>districts[-1]</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(6,0)">A. "Alpha"</button>
+    <button class="opt" onclick="selectOpt(6,1)">B. "Beta"</button>
+    <button class="opt" onclick="selectOpt(6,2)">C. "Gamma"</button>
+    <button class="opt" onclick="selectOpt(6,3)">D. "Delta"</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q8 -->
+<div class="mcq-card" id="mcq-7">
+  <div class="mcq-head"><span class="mcq-num">Q8</span>
+    <span class="mcq-q">A developer runs <code>districts.append("Epsilon")</code> on the list above. What does this do?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(7,0)">A. Adds "Epsilon" at the beginning</button>
+    <button class="opt" onclick="selectOpt(7,1)">B. Replaces "Delta" with "Epsilon"</button>
+    <button class="opt" onclick="selectOpt(7,2)">C. Adds "Epsilon" at the end</button>
+    <button class="opt" onclick="selectOpt(7,3)">D. Removes "Epsilon" from the list</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q9 -->
+<div class="mcq-card" id="mcq-8">
+  <div class="mcq-head"><span class="mcq-num">Q9</span>
+    <span class="mcq-q">Smart city road sensors are stored as:<br><code>sensors = [["Road A", 12], ["Road B", 7], ["Road C", 19]]</code><br>What does <code>sensors[2][1]</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(8,0)">A. "Road C"</button>
+    <button class="opt" onclick="selectOpt(8,1)">B. 7</button>
+    <button class="opt" onclick="selectOpt(8,2)">C. 12</button>
+    <button class="opt" onclick="selectOpt(8,3)">D. 19</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q10 -->
+<div class="mcq-card" id="mcq-9">
+  <div class="mcq-head"><span class="mcq-num">Q10</span>
+    <span class="mcq-q">How many times does this loop print a line?<br><code>for i in range(1, 6):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Sensor", i)</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(9,0)">A. 6</button>
+    <button class="opt" onclick="selectOpt(9,1)">B. 4</button>
+    <button class="opt" onclick="selectOpt(9,2)">C. 5</button>
+    <button class="opt" onclick="selectOpt(9,3)">D. 1</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q11 -->
+<div class="mcq-card" id="mcq-10">
+  <div class="mcq-head"><span class="mcq-num">Q11</span>
+    <span class="mcq-q">What does this function return when called as <code>alert_level(85)</code>?<br><code>def alert_level(value, threshold=80):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return value > threshold</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(10,0)">A. 85</button>
+    <button class="opt" onclick="selectOpt(10,1)">B. 80</button>
+    <button class="opt" onclick="selectOpt(10,2)">C. True</button>
+    <button class="opt" onclick="selectOpt(10,3)">D. False</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q12 -->
+<div class="mcq-card" id="mcq-11">
+  <div class="mcq-head"><span class="mcq-num">Q12</span>
+    <span class="mcq-q">A variable is defined inside a function. What happens if you try to use it outside?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(11,0)">A. It works fine</button>
+    <button class="opt" onclick="selectOpt(11,1)">B. An Error is raised</button>
+    <button class="opt" onclick="selectOpt(11,2)">C. It returns 0</button>
+    <button class="opt" onclick="selectOpt(11,3)">D. It returns None</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q13 -->
+<div class="mcq-card" id="mcq-12">
+  <div class="mcq-head"><span class="mcq-num">Q13</span>
+    <span class="mcq-q">A sensor ID is stored as <code>sid = "SC-2025-007"</code>. What does <code>sid[3:7]</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(12,0)">A. "SC-2"</button>
+    <button class="opt" onclick="selectOpt(12,1)">B. "2025"</button>
+    <button class="opt" onclick="selectOpt(12,2)">C. "SC-20"</button>
+    <button class="opt" onclick="selectOpt(12,3)">D. "-007"</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q14 -->
+<div class="mcq-card" id="mcq-13">
+  <div class="mcq-head"><span class="mcq-num">Q14</span>
+    <span class="mcq-q">What does <code>"road,bridge,tunnel".split(",")</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(13,0)">A. "road bridge tunnel"</button>
+    <button class="opt" onclick="selectOpt(13,1)">B. ["road,bridge,tunnel"]</button>
+    <button class="opt" onclick="selectOpt(13,2)">C. ["road","bridge","tunnel"]</button>
+    <button class="opt" onclick="selectOpt(13,3)">D. ("road","bridge","tunnel")</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q15 -->
+<div class="mcq-card" id="mcq-14">
+  <div class="mcq-head"><span class="mcq-num">Q15</span>
+    <span class="mcq-q">What is the output of:<br><code>msg = "Zone {} has {} sensors online"</code><br><code>print(msg.format("Alpha", 12))</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(14,0)">A. Zone {} has {} sensors online</button>
+    <button class="opt" onclick="selectOpt(14,1)">B. Zone Alpha has 12 sensors online</button>
+    <button class="opt" onclick="selectOpt(14,2)">C. Zone 12 has Alpha sensors online</button>
+    <button class="opt" onclick="selectOpt(14,3)">D. Error</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION B — PRACTICALS (50 marks)
+══════════════════════════════════════ -->
+<div class="section-hdr"><span>SECTION B — Practical Tasks &nbsp;·&nbsp; 50 marks</span></div>
+<p class="section-intro">Write Python code to solve each task. You will be able to compare your answer with the model answer after submitting. <strong>Each task is worth 10 marks.</strong></p>
+
+<!-- P1 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P1</span>
+    <div class="prac-info">
+      <div class="prac-title">Variables &amp; Arithmetic</div>
+      <div class="prac-marks">10 MARKS — Ch1</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">A smart city installs <strong>3 types of sensors</strong> across the city:<br>
+    — <strong>120 air quality sensors</strong> at <strong>€45 each</strong><br>
+    — <strong>85 traffic cameras</strong> at <strong>€120 each</strong><br>
+    — <strong>200 street lights</strong> at <strong>€30 each</strong><br><br>
+    1. Store each quantity and price as separate variables with clear names.<br>
+    2. Calculate <code>total_cost</code> (sum of all items × prices).<br>
+    3. The city receives a <strong>15% government grant</strong>. Store it as <code>grant</code> and calculate <code>net_cost</code>.<br>
+    4. Print: <code>Total infrastructure cost: €21,600</code><br>
+    5. Print: <code>After grant: €18,360.0</code></p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p1-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-0">
+      <div class="sbs-pane"><div class="sbs-head student">YOUR CODE</div><div class="sbs-code" id="sbs-0-student"></div></div>
+      <div class="sbs-pane"><div class="sbs-head model">✓ MODEL ANSWER</div><div class="sbs-code" id="sbs-0-model"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- P2 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P2</span>
+    <div class="prac-info">
+      <div class="prac-title">Control Flow</div>
+      <div class="prac-marks">10 MARKS — Ch2</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">The city's air quality system categorises the AQI (Air Quality Index) as follows:<br>
+    — AQI <strong>under 50</strong> → <strong>"Good — no action needed"</strong><br>
+    — AQI <strong>50 to 99</strong> → <strong>"Moderate — monitor closely"</strong><br>
+    — AQI <strong>100 to 149</strong> → <strong>"Unhealthy — issue public warning"</strong><br>
+    — AQI <strong>150 or above</strong> → <strong>"Hazardous — close outdoor spaces"</strong><br><br>
+    Store <code>aqi = 117</code> and write the correct <code>if/elif/else</code> block that prints the appropriate message.<br>
+    Expected output: <code>Unhealthy — issue public warning</code></p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p2-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-1">
+      <div class="sbs-pane"><div class="sbs-head student">YOUR CODE</div><div class="sbs-code" id="sbs-1-student"></div></div>
+      <div class="sbs-pane"><div class="sbs-head model">✓ MODEL ANSWER</div><div class="sbs-code" id="sbs-1-model"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- P3 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P3</span>
+    <div class="prac-info">
+      <div class="prac-title">Lists &amp; Loops</div>
+      <div class="prac-marks">10 MARKS — Ch3 &amp; Ch4</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">You are given this list of smart city districts:</p>
+    <div class="given-wrap">
+      <div class="given-top"><span class="given-label">GIVEN</span></div>
+      <pre class="given">districts = [<span class="str">"Alpha"</span>, <span class="str">"Beta"</span>, <span class="str">"Gamma"</span>, <span class="str">"Delta"</span>, <span class="str">"Epsilon"</span>]</pre>
+    </div>
+    <p class="prac-task">
+    1. Add <code>"Zeta"</code> to the list using <code>.append()</code>.<br>
+    2. Remove <code>"Gamma"</code> from the list using <code>.remove()</code>.<br>
+    3. Print the updated list and its total length.<br>
+    4. Loop through the list and print each district as: <code>🏙 District: Alpha</code><br>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p3-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-2">
+      <div class="sbs-pane"><div class="sbs-head student">YOUR CODE</div><div class="sbs-code" id="sbs-2-student"></div></div>
+      <div class="sbs-pane"><div class="sbs-head model">✓ MODEL ANSWER</div><div class="sbs-code" id="sbs-2-model"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- P4 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P4</span>
+    <div class="prac-info">
+      <div class="prac-title">Functions</div>
+      <div class="prac-marks">10 MARKS — Ch5</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">
+    1. Define a function <code>sensor_status(value, threshold=80)</code> that returns <code>"Alert"</code> if value is above the threshold, otherwise returns <code>"Normal"</code>.<br>
+    2. Define a function <code>sensor_report(name, value)</code> that calls <code>sensor_status()</code> and prints:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<code>Sensor: Road A | Value: 95 | Status: Alert</code><br>
+    3. Call <code>sensor_report()</code> with THREE different sensor names and values.<br>
+    4. Define a global variable <code>city = "SmartCity X"</code> and print it inside a function called <code>get_city()</code>. Call it.</p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p4-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-3">
+      <div class="sbs-pane"><div class="sbs-head student">YOUR CODE</div><div class="sbs-code" id="sbs-3-student"></div></div>
+      <div class="sbs-pane"><div class="sbs-head model">✓ MODEL ANSWER</div><div class="sbs-code" id="sbs-3-model"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- P5 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P5</span>
+    <div class="prac-info">
+      <div class="prac-title">Strings</div>
+      <div class="prac-marks">10 MARKS — Ch6</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">You are given this raw sensor log string:</p>
+    <div class="given-wrap">
+      <div class="given-top"><span class="given-label">GIVEN</span></div>
+      <pre class="given">log = <span class="str">"  sensor_id:SC007|zone:alpha|reading:112|unit:aqi  "</span></pre>
+    </div>
+    <p class="prac-task">
+    1. Strip the whitespace and store the result in <code>clean</code>. Print it.<br>
+    2. Print <code>clean</code> in <strong>Title Case</strong>.<br>
+    3. Check if <code>"alpha"</code> is in <code>clean</code> and print the result.<br>
+    4. Replace <code>"alpha"</code> with <code>"ALPHA"</code> in <code>clean</code> and print it.<br>
+    5. Split <code>clean</code> by <code>"|"</code> and print the resulting list.</p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p5-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-4">
+      <div class="sbs-pane"><div class="sbs-head student">YOUR CODE</div><div class="sbs-code" id="sbs-4-student"></div></div>
+      <div class="sbs-pane"><div class="sbs-head model">✓ MODEL ANSWER</div><div class="sbs-code" id="sbs-4-model"></div></div>
+    </div>
+  </div>
+</div>
+  <div class="mcq-head"><span class="mcq-num">Q1</span>
+    <span class="mcq-q">A recycling centre stores the number of plastic bottles collected as <code>812</code>. What data type is this?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(0,0)">A. str</button>
+    <button class="opt" onclick="selectOpt(0,1)">B. float</button>
+    <button class="opt" onclick="selectOpt(0,2)">C. int</button>
+    <button class="opt" onclick="selectOpt(0,3)">D. bool</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q2 -->
+<div class="mcq-card" id="mcq-1">
+  <div class="mcq-head"><span class="mcq-num">Q2</span>
+    <span class="mcq-q">What is the output of:<br><code>bottles = 50</code><br><code>bottles += 30</code><br><code>print(bottles)</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(1,0)">A. 50</button>
+    <button class="opt" onclick="selectOpt(1,1)">B. 30</button>
+    <button class="opt" onclick="selectOpt(1,2)">C. 5030</button>
+    <button class="opt" onclick="selectOpt(1,3)">D. 80</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q3 -->
+<div class="mcq-card" id="mcq-2">
+  <div class="mcq-head"><span class="mcq-num">Q3</span>
+    <span class="mcq-q">A recycling truck collected waste on 3 days: <code>120 kg</code>, <code>85 kg</code>, and <code>200 kg</code>. Which line correctly calculates and stores the total?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(2,0)">A. <code>total = 120 * 85 * 200</code></button>
+    <button class="opt" onclick="selectOpt(2,1)">B. <code>total == 120 + 85 + 200</code></button>
+    <button class="opt" onclick="selectOpt(2,2)">C. <code>total = 120 + 85 + 200</code></button>
+    <button class="opt" onclick="selectOpt(2,3)">D. <code>total = "120 + 85 + 200"</code></button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q4 -->
+<div class="mcq-card" id="mcq-3">
+  <div class="mcq-head"><span class="mcq-num">Q4</span>
+    <span class="mcq-q">A bin is "full" when it contains more than 80 kg of waste. Which condition correctly checks this for <code>weight = 95</code>?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(3,0)">A. <code>if weight = 80</code></button>
+    <button class="opt" onclick="selectOpt(3,1)">B. <code>if weight > 80</code></button>
+    <button class="opt" onclick="selectOpt(3,2)">C. <code>if weight &gt;= 80</code></button>
+    <button class="opt" onclick="selectOpt(3,3)">D. <code>if weight == 80</code></button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q5 -->
+<div class="mcq-card" id="mcq-4">
+  <div class="mcq-head"><span class="mcq-num">Q5</span>
+    <span class="mcq-q">What is the output of:<br><code>waste = 40</code><br><code>if waste &gt; 50:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Full")</code><br><code>elif waste &gt; 20:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Half full")</code><br><code>else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("Empty")</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(4,0)">A. Full</button>
+    <button class="opt" onclick="selectOpt(4,1)">B. Empty</button>
+    <button class="opt" onclick="selectOpt(4,2)">C. Half full</button>
+    <button class="opt" onclick="selectOpt(4,3)">D. Full Half full</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q6 -->
+<div class="mcq-card" id="mcq-5">
+  <div class="mcq-head"><span class="mcq-num">Q6</span>
+    <span class="mcq-q">The recycling centre stores waste types in a list:<br><code>waste = ["plastic", "glass", "paper", "metal"]</code><br>What does <code>waste[-1]</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(5,0)">A. "plastic"</button>
+    <button class="opt" onclick="selectOpt(5,1)">B. "glass"</button>
+    <button class="opt" onclick="selectOpt(5,2)">C. "paper"</button>
+    <button class="opt" onclick="selectOpt(5,3)">D. "metal"</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q7 -->
+<div class="mcq-card" id="mcq-6">
+  <div class="mcq-head"><span class="mcq-num">Q7</span>
+    <span class="mcq-q">A worker uses <code>waste.append("batteries")</code>. What does this do?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(6,0)">A. Removes "batteries" from the list</button>
+    <button class="opt" onclick="selectOpt(6,1)">B. Adds "batteries" to the beginning</button>
+    <button class="opt" onclick="selectOpt(6,2)">C. Adds "batteries" to the end</button>
+    <button class="opt" onclick="selectOpt(6,3)">D. Replaces the first item with "batteries"</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q8 -->
+<div class="mcq-card" id="mcq-7">
+  <div class="mcq-head"><span class="mcq-num">Q8</span>
+    <span class="mcq-q">How many times does this loop run?<br><code>for i in range(1, 6):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(i)</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(7,0)">A. 6</button>
+    <button class="opt" onclick="selectOpt(7,1)">B. 4</button>
+    <button class="opt" onclick="selectOpt(7,2)">C. 5</button>
+    <button class="opt" onclick="selectOpt(7,3)">D. 7</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q9 -->
+<div class="mcq-card" id="mcq-8">
+  <div class="mcq-head"><span class="mcq-num">Q9</span>
+    <span class="mcq-q">What is the output of:<br><code>for item in ["plastic", "glass", "paper"]:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;if item == "glass":</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(item)</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(8,0)">A. plastic glass paper</button>
+    <button class="opt" onclick="selectOpt(8,1)">B. plastic paper</button>
+    <button class="opt" onclick="selectOpt(8,2)">C. glass</button>
+    <button class="opt" onclick="selectOpt(8,3)">D. plastic</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q10 -->
+<div class="mcq-card" id="mcq-9">
+  <div class="mcq-head"><span class="mcq-num">Q10</span>
+    <span class="mcq-q">Which keyword is used to define a function in Python?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(9,0)">A. function</button>
+    <button class="opt" onclick="selectOpt(9,1)">B. define</button>
+    <button class="opt" onclick="selectOpt(9,2)">C. def</button>
+    <button class="opt" onclick="selectOpt(9,3)">D. fn</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q11 -->
+<div class="mcq-card" id="mcq-10">
+  <div class="mcq-head"><span class="mcq-num">Q11</span>
+    <span class="mcq-q">What does this function return when called as <code>fee(25)</code>?<br><code>def fee(kg, rate=2):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return kg * rate</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(10,0)">A. 2</button>
+    <button class="opt" onclick="selectOpt(10,1)">B. 25</button>
+    <button class="opt" onclick="selectOpt(10,2)">C. 50</button>
+    <button class="opt" onclick="selectOpt(10,3)">D. 27</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- Q12 -->
+<div class="mcq-card" id="mcq-11">
+  <div class="mcq-head"><span class="mcq-num">Q12</span>
+    <span class="mcq-q">A variable defined inside a function is called a:</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(11,0)">A. global variable</button>
+    <button class="opt" onclick="selectOpt(11,1)">B. local variable</button>
+    <button class="opt" onclick="selectOpt(11,2)">C. constant</button>
+    <button class="opt" onclick="selectOpt(11,3)">D. parameter</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q13 -->
+<div class="mcq-card" id="mcq-12">
+  <div class="mcq-head"><span class="mcq-num">Q13</span>
+    <span class="mcq-q">A bin code is stored as <code>code = "REC-2025"</code>. What does <code>code[0:3]</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(12,0)">A. "REC-"</button>
+    <button class="opt" onclick="selectOpt(12,1)">B. "REC"</button>
+    <button class="opt" onclick="selectOpt(12,2)">C. "EC-"</button>
+    <button class="opt" onclick="selectOpt(12,3)">D. "2025"</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q14 -->
+<div class="mcq-card" id="mcq-13">
+  <div class="mcq-head"><span class="mcq-num">Q14</span>
+    <span class="mcq-q">What does <code>"plastic,glass,paper".split(",")</code> return?</span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(13,0)">A. "plastic glass paper"</button>
+    <button class="opt" onclick="selectOpt(13,1)">B. ("plastic","glass","paper")</button>
+    <button class="opt" onclick="selectOpt(13,2)">C. ["plastic","glass","paper"]</button>
+    <button class="opt" onclick="selectOpt(13,3)">D. ["plastic,glass,paper"]</button>
+  </div>
+  <div class="mcq-mark">3 marks</div>
+</div>
+
+<!-- Q15 -->
+<div class="mcq-card" id="mcq-14">
+  <div class="mcq-head"><span class="mcq-num">Q15</span>
+    <span class="mcq-q">What is the output of:<br><code>msg = "Bin {} is {} full"</code><br><code>print(msg.format(3, "half"))</code></span>
+  </div>
+  <div class="mcq-opts">
+    <button class="opt" onclick="selectOpt(14,0)">A. Bin {} is {} full</button>
+    <button class="opt" onclick="selectOpt(14,1)">B. Bin 3 is half full</button>
+    <button class="opt" onclick="selectOpt(14,2)">C. Bin half is 3 full</button>
+    <button class="opt" onclick="selectOpt(14,3)">D. Error</button>
+  </div>
+  <div class="mcq-mark">4 marks</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — PRACTICALS (50 marks)
+══════════════════════════════════════ -->
+<div class="section-hdr"><span>SECTION B — Practical Tasks &nbsp;·&nbsp; 50 marks</span></div>
+<p class="section-intro">Write Python code to solve each task. You will be able to compare your answer with the model answer after submitting. <strong>Each task is worth 10 marks.</strong></p>
+
+<!-- P1 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P1</span>
+    <div class="prac-info">
+      <div class="prac-title">Variables & Arithmetic</div>
+      <div class="prac-marks">10 MARKS — Ch1</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">A recycling truck collected <strong>340 kg</strong> of plastic and <strong>190 kg</strong> of glass.<br>
+    1. Store both as integer variables called <code>plastic_kg</code> and <code>glass_kg</code>.<br>
+    2. Calculate the <code>total_kg</code>.<br>
+    3. Each kg of recycled waste earns <strong>0.05 euros</strong>. Store this as <code>rate</code> and calculate <code>earnings</code>.<br>
+    4. Print: <code>Total collected: 530 kg</code><br>
+    5. Print: <code>Earnings: 26.5 EUR</code></p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p1-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-0">
+      <div class="sbs-pane">
+        <div class="sbs-head student">YOUR CODE</div>
+        <div class="sbs-code" id="sbs-0-student"></div>
+      </div>
+      <div class="sbs-pane">
+        <div class="sbs-head model">✓ MODEL ANSWER</div>
+        <div class="sbs-code" id="sbs-0-model"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P2 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P2</span>
+    <div class="prac-info">
+      <div class="prac-title">Control Flow</div>
+      <div class="prac-marks">10 MARKS — Ch2</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">A recycling bin has a <code>fill_level</code> of <strong>72</strong> (out of 100).<br>
+    Write an <code>if/elif/else</code> block that prints:<br>
+    — <code>Under 30</code> → <strong>"Bin is mostly empty"</strong><br>
+    — <code>30 to 69</code> → <strong>"Bin is filling up"</strong><br>
+    — <code>70 to 89</code> → <strong>"Bin is nearly full — schedule collection"</strong><br>
+    — <code>90 or above</code> → <strong>"Bin is full — collect immediately!"</strong></p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p2-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-1">
+      <div class="sbs-pane">
+        <div class="sbs-head student">YOUR CODE</div>
+        <div class="sbs-code" id="sbs-1-student"></div>
+      </div>
+      <div class="sbs-pane">
+        <div class="sbs-head model">✓ MODEL ANSWER</div>
+        <div class="sbs-code" id="sbs-1-model"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P3 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P3</span>
+    <div class="prac-info">
+      <div class="prac-title">Lists & Loops</div>
+      <div class="prac-marks">10 MARKS — Ch3 & Ch4</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">You are given this list of recycling centres:</p>
+    <div class="given-wrap">
+      <div class="given-top"><span class="given-label">GIVEN</span></div>
+      <pre class="given">centres = [<span class="str">"GreenHub"</span>, <span class="str">"EcoPoint"</span>, <span class="str">"CleanCity"</span>, <span class="str">"RecycleNow"</span>, <span class="str">"PlanetSave"</span>]</pre>
+    </div>
+    <p class="prac-task">
+    1. Add <code>"EarthFirst"</code> to the list using <code>.append()</code>.<br>
+    2. Remove <code>"EcoPoint"</code> from the list.<br>
+    3. Print the updated list and its length.<br>
+    4. Loop through the list and print each centre as: <code>♻ Centre: GreenHub</code></p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p3-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-2">
+      <div class="sbs-pane">
+        <div class="sbs-head student">YOUR CODE</div>
+        <div class="sbs-code" id="sbs-2-student"></div>
+      </div>
+      <div class="sbs-pane">
+        <div class="sbs-head model">✓ MODEL ANSWER</div>
+        <div class="sbs-code" id="sbs-2-model"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P4 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P4</span>
+    <div class="prac-info">
+      <div class="prac-title">Functions</div>
+      <div class="prac-marks">10 MARKS — Ch5</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">
+    1. Define a function called <code>recycling_fee(kg, rate=0.05)</code> that returns <code>kg * rate</code>.<br>
+    2. Define a function called <code>bin_status(fill_level)</code> that returns:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;— <code>"Empty"</code> if fill_level is under 30<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;— <code>"Half full"</code> if fill_level is under 70<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;— <code>"Full"</code> otherwise<br>
+    3. Call <code>recycling_fee(200)</code> and print the result.<br>
+    4. Call <code>bin_status(65)</code> and print the result.</p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p4-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-3">
+      <div class="sbs-pane">
+        <div class="sbs-head student">YOUR CODE</div>
+        <div class="sbs-code" id="sbs-3-student"></div>
+      </div>
+      <div class="sbs-pane">
+        <div class="sbs-head model">✓ MODEL ANSWER</div>
+        <div class="sbs-code" id="sbs-3-model"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P5 -->
+<div class="prac-card">
+  <div class="prac-head">
+    <span class="prac-num">P5</span>
+    <div class="prac-info">
+      <div class="prac-title">Strings</div>
+      <div class="prac-marks">10 MARKS — Ch6</div>
+    </div>
+  </div>
+  <div class="prac-body">
+    <p class="prac-task">You are given this report string:</p>
+    <div class="given-wrap">
+      <div class="given-top"><span class="given-label">GIVEN</span></div>
+      <pre class="given">report = <span class="str">"  weekly report: plastic=340kg, glass=190kg, paper=210kg  "</span></pre>
+    </div>
+    <p class="prac-task">
+    1. Strip the whitespace and store the result in <code>clean</code>.<br>
+    2. Print <code>clean</code> in Title Case.<br>
+    3. Check if <code>"glass"</code> is in <code>clean</code> and print the result.<br>
+    4. Replace <code>"plastic"</code> with <code>"PLASTIC"</code> in <code>clean</code> and print it.<br>
+    5. Split <code>clean</code> by <code>","</code> and print the resulting list.</p>
+    <div class="ans-label">▶ YOUR ANSWER</div>
+    <textarea class="student-ta" id="p5-ans" placeholder="# write your code here" spellcheck="false" onkeydown="tabKey(event)"></textarea>
+    <div class="side-by-side" id="sbs-4">
+      <div class="sbs-pane">
+        <div class="sbs-head student">YOUR CODE</div>
+        <div class="sbs-code" id="sbs-4-student"></div>
+      </div>
+      <div class="sbs-pane">
+        <div class="sbs-head model">✓ MODEL ANSWER</div>
+        <div class="sbs-code" id="sbs-4-model"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ── BOTTOM BAR ── -->
+<div id="bottom-bar">
+  <div class="bar-score">MCQ answered: <span id="mcq-count">0</span> / 15</div>
+  <div class="bar-btns">
+    <button class="btn-reveal" id="btn-reveal" onclick="revealAnswers()">📋 See Model Answers</button>
+    <button class="btn-submit" id="btn-submit" onclick="submitExam()">Submit Exam</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+//  MCQ DATA
+// ══════════════════════════════════════
+const MCQ_ANSWERS = [2, 3, 2, 1, 2, 3, 2, 2, 1, 2, 2, 1, 1, 2, 1];
+// marks per question
+const MCQ_MARKS   = [3, 3, 3, 4, 4, 3, 3, 3, 4, 3, 4, 3, 3, 3, 4];
+const selected    = new Array(15).fill(null);
+
+// ══════════════════════════════════════
+//  MODEL ANSWERS
+// ══════════════════════════════════════
+const MODEL_ANSWERS = [
+`# 1. Store variables
+air_sensors = 120
+air_price = 45
+
+traffic_cameras = 85
+traffic_price = 120
+
+street_lights = 200
+street_price = 30
+
+# 2. Calculate total cost
+total_cost = (air_sensors * air_price) + (traffic_cameras * traffic_price) + (street_lights * street_price)
+
+# 3. Grant and net cost
+grant = 0.15
+net_cost = total_cost * (1 - grant)
+
+# 4. Print results
+print("Total infrastructure cost:" + str(total_cost) + "€")
+print("After grant: " + str(net_cost)+ "€")`,
+
+`centres = ["aqi = 117
+
+if aqi < 50:
+    print("Good — no action needed")
+elif aqi < 100:
+    print("Moderate — monitor closely")
+elif aqi < 150:
+    print("Unhealthy — issue public warning")
+else:
+    print("Hazardous — close outdoor spaces")`,
+
+`# Given list
+districts = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon"]
+
+# 1. Add "Zeta"
+districts.append("Zeta")
+
+# 2. Remove "Gamma"
+districts.remove("Gamma")
+
+# 3. Print updated list and length
+print(districts)
+print(len(districts))
+
+# 4. Loop and print each district
+for district in districts:
+    print("🏙 District:", district)`,
+
+`# 1. Function with default parameter
+def sensor_status(value, threshold=80):
+    if value > threshold:
+        return "Alert"
+    else:
+        return "Normal"
+
+# 2. Function that uses sensor_status
+def sensor_report(name, value):
+    status = sensor_status(value)
+    print(f"Sensor: {name} | Value: {value} | Status: {status}")
+
+# 3. Call function with 3 different sensors
+sensor_report("Road A", 95)
+sensor_report("Road B", 60)
+sensor_report("Road C", 82)
+
+# 4. Global variable
+city = "SmartCity X"
+
+def get_city():
+    print(city)
+
+get_city()`
+];
+
+// ══════════════════════════════════════
+//  MCQ INTERACTION
+// ══════════════════════════════════════
+function selectOpt(qi, oi) {
+  // deselect all in this question
+  const card = document.getElementById('mcq-' + qi);
+  card.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+  // select chosen
+  card.querySelectorAll('.opt')[oi].classList.add('selected');
+  selected[qi] = oi;
+  document.getElementById('mcq-count').textContent = selected.filter(x => x !== null).length;
+}
+
+// ══════════════════════════════════════
+//  TIMER
+// ══════════════════════════════════════
+let totalSecs = 45 * 60;
+const timerEl = document.getElementById('timer');
+const timerWrap = document.getElementById('timer-wrap');
+const timerInterval = setInterval(() => {
+  totalSecs--;
+  if (totalSecs <= 0) { clearInterval(timerInterval); timerEl.textContent = '00:00'; submitExam(); return; }
+  const m = Math.floor(totalSecs / 60).toString().padStart(2,'0');
+  const s = (totalSecs % 60).toString().padStart(2,'0');
+  timerEl.textContent = `${m}:${s}`;
+  if (totalSecs <= 300) timerWrap.classList.add('urgent');
+}, 1000);
+
+// ══════════════════════════════════════
+//  SUBMIT
+// ══════════════════════════════════════
+function submitExam() {
+  clearInterval(timerInterval);
+  document.getElementById('btn-submit').disabled = true;
+
+  // calculate MCQ score
+  let mcqScore = 0;
+  selected.forEach((ans, qi) => {
+    if (ans === MCQ_ANSWERS[qi]) mcqScore += MCQ_MARKS[qi];
+  });
+
+  // show result panel
+  const panel = document.getElementById('result-panel');
+  panel.classList.add('show');
+  const pct = mcqScore;
+  document.getElementById('res-big').textContent = `${mcqScore} / 50`;
+  document.getElementById('res-big').style.color = mcqScore >= 40 ? 'var(--green)' : mcqScore >= 25 ? 'var(--yellow)' : 'var(--red)';
+  document.getElementById('res-sub').innerHTML =
+    `MCQ score: <strong>${mcqScore} out of 50 marks</strong><br>` +
+    `Practical tasks are self-assessed — compare your code with the model answers below.`;
+
+  const gr = document.getElementById('grade-row');
+  let g, gc;
+  if (mcqScore >= 45) { g='A — Excellent'; gc='grade-A'; }
+  else if (mcqScore >= 35) { g='B — Good'; gc='grade-B'; }
+  else if (mcqScore >= 25) { g='C — Satisfactory'; gc='grade-C'; }
+  else { g='D — Needs revision'; gc='grade-D'; }
+  gr.innerHTML = `<span class="grade-pill ${gc}">${g}</span>
+    <span class="grade-pill grade-B" style="font-weight:300;font-size:.72rem">Practical marks added by teacher</span>`;
+
+  // scroll to top
+  panel.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  // show reveal button
+  document.getElementById('btn-reveal').classList.add('show');
+}
+
+// ══════════════════════════════════════
+//  REVEAL ANSWERS
+// ══════════════════════════════════════
+function revealAnswers() {
+  // MCQ — highlight correct / wrong
+  for (let qi = 0; qi < 15; qi++) {
+    const card = document.getElementById('mcq-' + qi);
+    const opts = card.querySelectorAll('.opt');
+    opts.forEach((b, oi) => {
+      b.disabled = true;
+      if (oi === MCQ_ANSWERS[qi]) b.classList.add('reveal-correct');
+      if (selected[qi] !== null && oi === selected[qi] && oi !== MCQ_ANSWERS[qi]) b.classList.add('reveal-wrong');
+    });
+    card.classList.add(selected[qi] === MCQ_ANSWERS[qi] ? 'revealed-correct' : 'revealed-wrong');
+  }
+
+  // Practicals — show side-by-side
+  for (let pi = 0; pi < 5; pi++) {
+    const studentCode = document.getElementById(`p${pi+1}-ans`).value.trim() || '(no answer written)';
+    document.getElementById(`sbs-${pi}-student`).textContent = studentCode;
+    document.getElementById(`sbs-${pi}-model`).textContent = MODEL_ANSWERS[pi];
+    document.getElementById(`sbs-${pi}`).classList.add('show');
+  }
+
+  document.getElementById('btn-reveal').textContent = '✓ Answers Revealed';
+  document.getElementById('btn-reveal').disabled = true;
+
+  // scroll to first practical
+  document.querySelector('.prac-card').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ══════════════════════════════════════
+//  TAB KEY
+// ══════════════════════════════════════
+function tabKey(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target, s = ta.selectionStart;
+    ta.value = ta.value.substring(0,s) + '    ' + ta.value.substring(ta.selectionEnd);
+    ta.selectionStart = ta.selectionEnd = s + 4;
+  }
+}
+</script>
+</body>
+</html>
